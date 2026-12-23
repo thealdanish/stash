@@ -1,9 +1,10 @@
-# Stash — After Effects Extension
+# Stash - After Effects panel
 
-Installer + auto-update files for **Stash**, a commercial Adobe After Effects (CEP) extension.
+One-click installers are built by GitHub Actions.
 
-- **Download the installer** from the [latest release](../../releases/latest).
-- Windows: `Install Stash.exe` — double-click to install.
-- Mac: `Install Stash - Mac.command`.
+1. **Actions** > **Build Stash Installers** > **Run workflow**
+2. Open the finished run, scroll to **Artifacts**
+3. Download **Stash-Windows** (.exe) or **Stash-Mac** (.pkg), unzip, send that one file
 
-Panels auto-update from this repo (`version.json` + files). © Al Danish.
+Email lock settings: `extension/client/js/license-config.js`.
+If the file name says `TEST-no-email-lock`, the lock is off: do not send that one to buyers.

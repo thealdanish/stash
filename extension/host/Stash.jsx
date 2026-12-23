@@ -1,8 +1,8 @@
 #target aftereffects
 var CB = (function () {
 var SECTION = "Stash2";
-var OLD_SECTION = "CompBuddy2";   // legacy namespace — one-time migration below
-var _fxCache = null;   // FX Sync: cached source layer + first-keyframe time
+var OLD_SECTION = "CompBuddy2";
+var _fxCache = null;
 function jstr(v) {
 if (v === null || v === undefined) return "null";
 var t = typeof v;
@@ -147,20 +147,20 @@ var animator = animators.addProperty("ADBE Text Animator");
 animator.name = "Measurement Isolator";
 var animatorProps = animator.property("ADBE Text Animator Properties");
 var scaleProperty = animatorProps.addProperty("ADBE Text Scale 3D");
-scaleProperty.setValue([0, 0, 100]); // Scale to 0% on X and Y
+scaleProperty.setValue([0, 0, 100]);
 var selectors = animator.property("ADBE Text Selectors");
 var rangeSelector = selectors.addProperty("ADBE Text Selector");
 var advancedProps = rangeSelector.property("ADBE Text Range Advanced");
-advancedProps.property("ADBE Text Range Units").setValue(2); // Units: Index
-advancedProps.property("ADBE Text Range Type2").setValue(2); // Based On: Characters
-advancedProps.property("ADBE Text Selector Mode").setValue(2); // Mode: Subtract (hides instead of shows)
+advancedProps.property("ADBE Text Range Units").setValue(2);
+advancedProps.property("ADBE Text Range Type2").setValue(2);
+advancedProps.property("ADBE Text Selector Mode").setValue(2);
 advancedProps.property("ADBE Text Selector Max Amount").setValue(100);
 var indexStart = rangeSelector.property("ADBE Text Index Start");
 var indexEnd = rangeSelector.property("ADBE Text Index End");
 var indexOffset = rangeSelector.property("ADBE Text Index Offset");
 indexStart.setValue(0);
 indexEnd.setValue(1);
-var charIndex = 0; // After Effects' character index (excludes spaces/breaks)
+var charIndex = 0;
 for (var i = 0; i < text.length; i++) {
 var ch = text.charAt(i);
 if (ch === " " || ch === "\r" || ch === "\n") {
@@ -220,9 +220,9 @@ scaleProperty.setValue([0, 0, 100]);
 var selectors = animator.property("ADBE Text Selectors");
 var rangeSelector = selectors.addProperty("ADBE Text Selector");
 var advancedProps = rangeSelector.property("ADBE Text Range Advanced");
-advancedProps.property("ADBE Text Range Units").setValue(2); // Index
-advancedProps.property("ADBE Text Range Type2").setValue(3); // Based On: Words
-advancedProps.property("ADBE Text Selector Mode").setValue(2); // Subtract
+advancedProps.property("ADBE Text Range Units").setValue(2);
+advancedProps.property("ADBE Text Range Type2").setValue(3);
+advancedProps.property("ADBE Text Selector Mode").setValue(2);
 advancedProps.property("ADBE Text Selector Max Amount").setValue(100);
 var indexStart = rangeSelector.property("ADBE Text Index Start");
 var indexEnd = rangeSelector.property("ADBE Text Index End");
@@ -260,9 +260,9 @@ scaleProperty.setValue([0, 0, 100]);
 var selectors = animator.property("ADBE Text Selectors");
 var rangeSelector = selectors.addProperty("ADBE Text Selector");
 var advancedProps = rangeSelector.property("ADBE Text Range Advanced");
-advancedProps.property("ADBE Text Range Units").setValue(2); // Index
-advancedProps.property("ADBE Text Range Type2").setValue(4); // Based On: Lines
-advancedProps.property("ADBE Text Selector Mode").setValue(2); // Subtract
+advancedProps.property("ADBE Text Range Units").setValue(2);
+advancedProps.property("ADBE Text Range Type2").setValue(4);
+advancedProps.property("ADBE Text Selector Mode").setValue(2);
 advancedProps.property("ADBE Text Selector Max Amount").setValue(100);
 var indexStart = rangeSelector.property("ADBE Text Index Start");
 var indexEnd = rangeSelector.property("ADBE Text Index End");
@@ -341,11 +341,11 @@ for (var i = 0; i < positions.length; i++) {
 var pos = positions[i];
 if (mode === "letter" && pos.isSpace) continue;
 var newLayer = originalLayer.duplicate();
-var layerName = trimString(pos.text.replace(/[\r\n]+/g, ' ')); // Remove line breaks, trim whitespace
+var layerName = trimString(pos.text.replace(/[\r\n]+/g, ' '));
 if (layerName.length > 50) {
-layerName = layerName.substring(0, 47) + "..."; // Limit length for readability
+layerName = layerName.substring(0, 47) + "...";
 }
-newLayer.name = layerName || originalLayer.name + " - " + (i + 1); // Fallback if empty
+newLayer.name = layerName || originalLayer.name + " - " + (i + 1);
 var newTextProp = newLayer.property("Source Text");
 var newTextDoc = newTextProp.value;
 newTextDoc.text = pos.text;
@@ -353,8 +353,8 @@ newTextProp.setValue(newTextDoc);
 var newBounds = newLayer.sourceRectAtTime(time, false);
 newLayer.property("Transform").property("Anchor Point").setValue([0, 0]);
 newLayer.parent = controllerNull;
-var offsetX = newBounds.left + (newBounds.width / 2);  // Center X relative to anchor
-var offsetY = newBounds.top + (newBounds.height / 2);   // Center Y relative to anchor
+var offsetX = newBounds.left + (newBounds.width / 2);
+var offsetY = newBounds.top + (newBounds.height / 2);
 var posX = pos.centerX - offsetX;
 var posY = pos.centerY - offsetY;
 setLayerPosition(newLayer, posX, posY);
@@ -394,13 +394,13 @@ if (maxOut === null || L.outPoint > maxOut) maxOut = L.outPoint;
 idx.push(L.index);
 }
 idx.sort(function (a, b) { return a - b; });
-var newComp = c.layers.precompose(idx, name, true);   // true = move all attributes
+var newComp = c.layers.precompose(idx, name, true);
 var span = maxOut - minIn;
 if (span > 0) {
 for (var k = 1; k <= newComp.numLayers; k++) {
 try { newComp.layer(k).startTime = newComp.layer(k).startTime - minIn; } catch (e) {}
 }
-try { newComp.duration = span; } catch (e2) {}    // comp duration = selected layers ka exact span
+try { newComp.duration = span; } catch (e2) {}
 for (var j = 1; j <= c.numLayers; j++) {
 if (c.layer(j).source === newComp) {
 try { c.layer(j).startTime = minIn; } catch (e3) {}
@@ -688,7 +688,7 @@ writeLib(d); return ok({ template: meta });
 importTemplate: function (relPath, compName) {
 var root = getRoot(); if (!root) return err("no root");
 var f = new File(root + "/" + relPath); if (!f.exists) return err("Template file not found.");
-var active = activeComp();           // capture BEFORE import
+var active = activeComp();
 var before = app.project.numItems;
 try { app.project.importFile(new ImportOptions(f)); } catch (e) { return err(e.toString()); }
 var target = null, firstNew = null;
@@ -704,7 +704,7 @@ if (!target) target = it;
 }
 }
 if (!target) target = firstNew;
-if (!active) return ok({ placed: false });   // sirf project me import hua
+if (!active) return ok({ placed: false });
 if (target) {
 app.beginUndoGroup("Stash Import");
 active.layers.add(target);
@@ -744,9 +744,9 @@ app.endUndoGroup(); return ok({});
 createNull: function () {
 var c = activeComp(); if (!c) return err("Please open a composition first.");
 app.beginUndoGroup("Create Null");
-var sel = c.selectedLayers.slice(0);          // capture BEFORE adding null
+var sel = c.selectedLayers.slice(0);
 var nul = c.layers.addNull();
-try { moveAnchor(nul, 0.5, 0.5, c.time); } catch (e) {}   // anchor point ko null ke center pe (visual position same)
+try { moveAnchor(nul, 0.5, 0.5, c.time); } catch (e) {}
 for (var i = 0; i < sel.length; i++) { try { sel[i].parent = nul; } catch (e) {} }
 app.endUndoGroup(); return ok({ parented: sel.length });
 },
@@ -805,10 +805,10 @@ var g = Math.floor(i / group), k;
 if (mode === "down") k = g;
 else if (mode === "up") k = (groups - 1 - g);
 else if (mode === "center") k = Math.abs(g - center);
-else if (mode === "reverse") k = (center - Math.abs(g - center)) + 0; // ^ shape (edges 0, middle most)
+else if (mode === "reverse") k = (center - Math.abs(g - center)) + 0;
 else if (mode === "random") k = Math.random() * (groups - 1);
 else k = g;
-try { sel[i].startTime = sel[i].startTime + k * step * fd; } catch (e) {}   // locked layer -> skip
+try { sel[i].startTime = sel[i].startTime + k * step * fd; } catch (e) {}
 }
 app.endUndoGroup(); return ok({});
 },
@@ -859,26 +859,26 @@ var off = L.startTime;
 try {
 for (var i = 1; i <= src.numLayers; i++) {
 var sl = src.layer(i);
-var oS = sl.startTime, oI = sl.inPoint, oO = sl.outPoint;   // precomp-internal timing
+var oS = sl.startTime, oI = sl.inPoint, oO = sl.outPoint;
 var origName = sl.name;
 var SENT = "__STASH_DECOMP__" + i + "_" + (new Date().getTime()) + "_" + Math.floor(Math.random() * 1e6);
 try { sl.name = SENT; } catch (eN) {}
 var before = c.numLayers;
-sl.copyToComp(c);                  // saari properties deep-copy (fx/keys/expr/masks/switches/parent...)
-try { sl.name = origName; } catch (eR) {}   // source layer ka naam restore
-if (c.numLayers <= before) continue;        // copy nakaam (rare) -> skip
+sl.copyToComp(c);
+try { sl.name = origName; } catch (eR) {}
+if (c.numLayers <= before) continue;
 var nl = null;
 for (var f = 1; f <= c.numLayers; f++) { if (c.layer(f).name === SENT) { nl = c.layer(f); break; } }
-if (!nl) continue;                          // copy mila nahi -> kuch mat chhedo (safe)
-try { nl.name = origName; } catch (eN2) {}  // copy ka real naam wapas
-try { nl.startTime = oS + off; } catch (e1) {}   // exact original Start
-try { nl.inPoint = oI + off; } catch (e2) {}     // exact original In
-try { nl.outPoint = oO + off; } catch (e3) {}    // exact original Out
-try { nl.moveBefore(L); } catch (e4) {}          // precomp layer ke just upar -> order preserve
+if (!nl) continue;
+try { nl.name = origName; } catch (eN2) {}
+try { nl.startTime = oS + off; } catch (e1) {}
+try { nl.inPoint = oI + off; } catch (e2) {}
+try { nl.outPoint = oO + off; } catch (e3) {}
+try { nl.moveBefore(L); } catch (e4) {}
 }
-L.remove();   // sirf yeh precomp hatao, baaki kuch nahi
+L.remove();
 done++;
-} catch (e) { lastErr = e.toString(); }   // ek layer fail -> baaki continue, kabhi ruko mat
+} catch (e) { lastErr = e.toString(); }
 }
 app.endUndoGroup();
 if (!done) return err("Decomp fail: " + (lastErr || "unknown"));
@@ -893,7 +893,7 @@ app.beginUndoGroup("Independent");
 try {
 var dup = L.source.duplicate();
 dup.name = L.source.name + " (Indep)";
-var nl = c.layers.add(dup);                 // active timeline me naya layer
+var nl = c.layers.add(dup);
 try { nl.startTime = L.startTime; nl.inPoint = L.inPoint; nl.outPoint = L.outPoint; nl.moveBefore(L); } catch (e2) {}
 } catch (e) { app.endUndoGroup(); return err(e.toString()); }
 app.endUndoGroup(); return ok({});
@@ -972,7 +972,7 @@ if (!txt || !txt.length) return err("Text layer is empty.");
 app.beginUndoGroup("Text Exploder");
 var made = 0, splitErr = null;
 try {
-var layers = splitTextLayer(c, L, m);   // proven Text Splitter logic
+var layers = splitTextLayer(c, L, m);
 made = layers ? layers.length : 0;
 } catch (e2) { splitErr = e2; }
 try { for (var z = c.numLayers; z >= 1; z--) { if (c.layer(z).name === "TEMP_MEASURE") c.layer(z).remove(); } } catch (e3) {}
@@ -1044,7 +1044,7 @@ if (mode === "bottom")  p[1] = ref.bottom - (L.rect.top + L.rect.height - L.anch
 if (mode === "vcenter") p[1] = ref.cy     - (L.rect.top + L.rect.height / 2 - L.anchor[1]) * L.sy;
 L.layer.property("Transform").property("Position").setValue(p);
 appliedA++;
-} catch (e) {}   // locked/unsupported layer -> skip, group band rahega
+} catch (e) {}
 }
 app.endUndoGroup();
 if (!appliedA) return err("No layers were aligned (locked or unsupported).");
@@ -1223,7 +1223,7 @@ try {
 var m = eval("(" + json + ")");
 for (var k in m) { if (m.hasOwnProperty(k)) currentLabelMapping[k] = parseInt(m[k], 10); }
 normalizeLabelMapping(currentLabelMapping);
-setS("labelMap", jstr(currentLabelMapping));   // persist in plugin preferences (existing storage system)
+setS("labelMap", jstr(currentLabelMapping));
 return ok({});
 } catch (e) { return err("Could not save label settings. " + e.toString()); }
 },
@@ -1240,7 +1240,7 @@ var sortedLayers = sortLayersByInPoint(selectedLayers);
 for (var i = 0; i < sortedLayers.length; i++) {
 var markerTime;
 if (markerMode === "out") markerTime = sortedLayers[i].outPoint;
-else markerTime = sortedLayers[i].inPoint;   // Marker IN uses the layer's visible in point.
+else markerTime = sortedLayers[i].inPoint;
 var markerValue = new MarkerValue(cleanPrefix + " " + padNumber(i + 1, 2));
 comp.markerProperty.setValueAtTime(markerTime, markerValue);
 made++;
@@ -1263,8 +1263,8 @@ var idx = effectAncestorIndex(selProps[i]);
 if (idx > 0) { var dup = false; for (var z = 0; z < indices.length; z++) if (indices[z] === idx) dup = true; if (!dup) indices.push(idx); }
 }
 } catch (e) { indices = []; }
-if (indices.length === 0) { for (var n = 1; n <= fx.numProperties; n++) indices.push(n); }   // fallback: saare effects
-indices.sort(function (a, b) { return a - b; });   // effect order preserve
+if (indices.length === 0) { for (var n = 1; n <= fx.numProperties; n++) indices.push(n); }
+indices.sort(function (a, b) { return a - b; });
 var firstKey = null;
 for (var k = 0; k < indices.length; k++) firstKey = fxMinKeyTime(fx.property(indices[k]), firstKey);
 _fxCache = { layer: src, firstKey: firstKey, indices: indices };

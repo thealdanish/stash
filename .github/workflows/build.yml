@@ -1,0 +1,91 @@
+name: Build Stash Installers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the email lock
+        id: lock
+        shell: bash
+        run: |
+          if grep -q 'url: *"https://script.google.com/.*/exec"' extension/client/js/license-config.js; then
+            echo "name=Stash-Setup-win" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=Stash-TEST-no-email-lock-win" >> "$GITHUB_OUTPUT"
+            echo "::warning::Email lock is OFF (no Apps Script URL yet). This build is for your own testing, not for buyers."
+          fi
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          & $iscc "/DOutName=${{ steps.lock.outputs.name }}" build\installer-win.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Test the installer (install over an old copy, compare, uninstall)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $cep = "$env:APPDATA\Adobe\CEP"; $ext = "$cep\extensions"
+          New-Item -ItemType Directory -Force $ext | Out-Null
+          Copy-Item -Recurse extension "$ext\Stash-Production"
+          New-Item -ItemType Directory -Force "$ext\SomeOtherPanel\CSXS" | Out-Null
+          Set-Content "$ext\SomeOtherPanel\CSXS\manifest.xml" '<x ExtensionBundleId="com.other"/>'
+          $exe = (Get-ChildItem dist\*.exe).FullName
+          1..2 | ForEach-Object {
+            $p = Start-Process $exe '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "installer exit code $($p.ExitCode)" }
+          }
+          $src = (Resolve-Path extension).Path
+          $want = Get-ChildItem -Recurse -File $src
+          foreach ($f in $want) {
+            $dst = "$ext\Stash" + $f.FullName.Substring($src.Length)
+            if ((Get-FileHash $f.FullName).Hash -ne (Get-FileHash $dst).Hash) { throw "mismatch: $dst" }
+          }
+          if ((Get-ChildItem -Recurse -File "$ext\Stash").Count -ne $want.Count) { throw 'unexpected extra files' }
+          if (Test-Path "$ext\Stash-Production") { throw 'old copy was not moved' }
+          if (-not (Test-Path "$cep\Stash-old-copies\Stash-Production-*")) { throw 'old copy was lost' }
+          if (-not (Test-Path "$ext\SomeOtherPanel")) { throw 'touched another panel' }
+          if ((Get-ItemProperty HKCU:\Software\Adobe\CSXS.12).PlayerDebugMode -ne '1') { throw 'registry not set' }
+          $u = (Get-ChildItem "$env:LOCALAPPDATA\StashPanel\unins*.exe" | Select-Object -Last 1).FullName
+          Start-Process $u '/VERYSILENT','/SUPPRESSMSGBOXES' -Wait
+          Start-Sleep 5
+          if (Test-Path "$ext\Stash") { throw 'uninstall left files' }
+          Write-Host "Installer OK ($($want.Count) files)"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Stash-Windows
+          path: dist/*.exe
+          if-no-files-found: error
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and test the installer
+        run: |
+          set -euo pipefail
+          if grep -q 'url: *"https://script.google.com/.*/exec"' extension/client/js/license-config.js; then N=Stash-Setup-mac; else N=Stash-TEST-no-email-lock-mac; fi
+          bash build/make-pkg.sh "$N"
+          CEP="$HOME/Library/Application Support/Adobe/CEP"
+          mkdir -p "$CEP/extensions"; cp -R extension "$CEP/extensions/Stash"
+          sudo installer -pkg "dist/$N.pkg" -target /
+          diff -r extension "/Library/Application Support/Adobe/CEP/extensions/Stash"
+          test ! -e "$CEP/extensions/Stash"
+          ls "$CEP/Stash-old-copies"
+          test "$(defaults read com.adobe.CSXS.12 PlayerDebugMode)" = 1
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Stash-Mac
+          path: dist/*.pkg
+          if-no-files-found: error
