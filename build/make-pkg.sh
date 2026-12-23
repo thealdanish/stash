@@ -31,4 +31,4 @@ exit 0
 EOF
 chmod +x "$WORK/scripts/postinstall"
 pkgbuild --root "$WORK/root" --scripts "$WORK/scripts" --identifier com.aldanish.stash.pkg \
-  --version 1.0.0 --install-location / "$ROOT/dist/$OUT.pkg"
+  --version 1.0.1 --install-location / "$ROOT/dist/$OUT.pkg"

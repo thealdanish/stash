@@ -23,6 +23,13 @@ jobs:
             echo "::warning::Email lock is OFF (no Apps Script URL yet). This build is for your own testing, not for buyers."
           fi
 
+      - name: Check the host script
+        shell: bash
+        run: |
+          # After Effects loads this file as plain text: a line such as "#target" is a
+          # syntax error there and every tool then answers "Bad response".
+          if grep -nE '^[[:space:]]*#' extension/host/Stash.jsx; then echo "::error::Remove the # line from Stash.jsx"; exit 1; fi
+
       - name: Build the installer
         shell: pwsh
         run: |

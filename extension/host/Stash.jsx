@@ -1,4 +1,3 @@
-#target aftereffects
 var CB = (function () {
 var SECTION = "Stash2";
 var OLD_SECTION = "CompBuddy2";
