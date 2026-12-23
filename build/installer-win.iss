@@ -1,7 +1,7 @@
 ; Stash - one-click Windows installer (Inno Setup 6)
 ; Build:  iscc /DOutName=Stash-Setup-win build\installer-win.iss
 #define MyAppName "Stash"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define BundleId "com.aldanish.stash"
 #ifndef OutName
   #define OutName "Stash-Setup-win"

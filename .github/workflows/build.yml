@@ -17,9 +17,9 @@ jobs:
         shell: bash
         run: |
           if grep -q 'url: *"https://script.google.com/.*/exec"' extension/client/js/license-config.js; then
-            echo "name=Stash-Setup-win" >> "$GITHUB_OUTPUT"
+            echo "name=Stash-Setup-win-v1.0.2" >> "$GITHUB_OUTPUT"
           else
-            echo "name=Stash-TEST-no-email-lock-win" >> "$GITHUB_OUTPUT"
+            echo "name=Stash-TEST-no-email-lock-win-v1.0.2" >> "$GITHUB_OUTPUT"
             echo "::warning::Email lock is OFF (no Apps Script URL yet). This build is for your own testing, not for buyers."
           fi
 
@@ -71,7 +71,7 @@ jobs:
 
       - uses: actions/upload-artifact@v6
         with:
-          name: Stash-Windows
+          name: Stash-Windows-v1.0.2
           path: dist/*.exe
           if-no-files-found: error
 
@@ -82,7 +82,7 @@ jobs:
       - name: Build and test the installer
         run: |
           set -euo pipefail
-          if grep -q 'url: *"https://script.google.com/.*/exec"' extension/client/js/license-config.js; then N=Stash-Setup-mac; else N=Stash-TEST-no-email-lock-mac; fi
+          if grep -q 'url: *"https://script.google.com/.*/exec"' extension/client/js/license-config.js; then N=Stash-Setup-mac-v1.0.2; else N=Stash-TEST-no-email-lock-mac-v1.0.2; fi
           bash build/make-pkg.sh "$N"
           CEP="$HOME/Library/Application Support/Adobe/CEP"
           mkdir -p "$CEP/extensions"; cp -R extension "$CEP/extensions/Stash"
@@ -93,6 +93,6 @@ jobs:
           test "$(defaults read com.adobe.CSXS.12 PlayerDebugMode)" = 1
       - uses: actions/upload-artifact@v6
         with:
-          name: Stash-Mac
+          name: Stash-Mac-v1.0.2
           path: dist/*.pkg
           if-no-files-found: error
