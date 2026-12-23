@@ -1,0 +1,22 @@
+STASH — PRODUCTION BUILD (protected)
+====================================
+This is the version you SHIP TO BUYERS.
+
+What's protected:
+- client/js/main.js  : fully obfuscated (encrypted strings, control-flow
+  flattening, dead-code injection, self-defending anti-beautify,
+  console output disabled).
+- host/Stash.jsx     : minified + all internal identifiers renamed.
+- client/js/CSInterface.js : minified.
+
+NOT obfuscated (on purpose):
+- client/js/license-config.js — this is YOUR config file. Put your real
+  Apps Script URL + secret here ONCE before zipping for buyers.
+- CSXS/manifest.xml, HTML/CSS — required readable by CEP/browser.
+
+Before selling:
+1. Edit client/js/license-config.js with your real URL + secret.
+2. Zip this whole folder and deliver to buyers as usual.
+3. Keep your SOURCE build (Stash-Full.zip) PRIVATE — never ship it.
+
+Everything works exactly the same as your source build.

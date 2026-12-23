@@ -1,0 +1,87 @@
+================================================
+   WELCOME TO STASH   🎬
+================================================
+
+Thank you for your purchase!
+Let's get you set up in about 5 minutes. Just follow the steps. 🙂
+
+WHAT YOU NEED:
+- Adobe After Effects (2020 or newer)
+
+
+------------------------------------------------
+STEP 1 - Turn on the extension (one click)
+------------------------------------------------
+Inside this folder you will find an install helper:
+
+- On WINDOWS:  double-click  "INSTALL_Windows.bat"
+               (if it asks, choose "Run as administrator")
+
+- On MAC:      double-click  "INSTALL_Mac.command"
+
+This simply tells After Effects it is okay to open Stash.
+
+
+------------------------------------------------
+STEP 2 - Put Stash in the right folder
+------------------------------------------------
+Copy the whole "Stash" folder into this location:
+
+- WINDOWS:
+  C:\Users\YOUR-NAME\AppData\Roaming\Adobe\CEP\extensions\
+
+  (Easy way: open any folder, click the address bar at the top,
+   type   %APPDATA%\Adobe\CEP\extensions   and press Enter.
+   If the "CEP" or "extensions" folder is not there, just create it.)
+
+- MAC:
+  ~/Library/Application Support/Adobe/CEP/extensions/
+
+
+------------------------------------------------
+STEP 3 - One quick setting in After Effects
+------------------------------------------------
+Open After Effects, then go to:
+
+  Edit  >  Preferences  >  Scripting & Expressions
+  (On Mac: After Effects > Settings > Scripting & Expressions)
+
+Tick this box:
+  "Allow Scripts to Write Files and Access Network"
+
+Click OK.
+
+
+------------------------------------------------
+STEP 4 - Open Stash
+------------------------------------------------
+Close After Effects completely, then open it again.
+
+In the top menu, go to:
+  Window  >  Extensions  >  Stash
+
+The Stash panel will appear. 🎉
+
+
+------------------------------------------------
+STEP 5 - Activate (do this once)
+------------------------------------------------
+The first time you open it, Stash asks for your email.
+
+Type the SAME email you used to BUY Stash,
+then click "Activate".
+
+That's it - you are ready to go! You only do this once.
+
+
+------------------------------------------------
+NEED HELP?
+------------------------------------------------
+Stuck on any step? Just message me with your purchase email
+and I'll help you right away:
+
+   >>  [ PUT YOUR EMAIL OR INSTAGRAM HANDLE HERE ]  <<
+
+
+Enjoy Stash - happy editing! ❤️
+- Al
